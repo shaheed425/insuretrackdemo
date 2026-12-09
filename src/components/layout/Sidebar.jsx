@@ -48,7 +48,7 @@ export function Sidebar() {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-blue-50 text-[#1553D6]'
+                  ? 'bg-[#EAF1FA] text-[#0B4696] font-semibold'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`
             }

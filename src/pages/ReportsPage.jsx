@@ -155,7 +155,7 @@ export function ReportsPage() {
     <button
       type="button"
       onClick={exportExcel}
-      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors"
+      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EA6A00] text-white text-sm font-semibold hover:bg-[#C85A00] transition-colors"
     >
       <Download className="w-4 h-4" />
       Export Excel (.xlsx)
@@ -187,7 +187,7 @@ export function ReportsPage() {
                   onClick={() => setTab(tab)}
                   className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'bg-[#1553D6] text-white shadow-xs'
+                      ? 'bg-[#0B4696] text-white shadow-xs'
                       : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 >
@@ -200,7 +200,7 @@ export function ReportsPage() {
           <button
             type="button"
             onClick={exportExcel}
-            className="lg:hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors"
+            className="lg:hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#EA6A00] text-white text-sm font-semibold hover:bg-[#C85A00] transition-colors"
           >
             <Download className="w-4 h-4" />
             Export Excel (.xlsx)

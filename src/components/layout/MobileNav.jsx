@@ -29,13 +29,13 @@ export function MobileNav() {
             end={end}
             className={({ isActive }) =>
               `flex flex-col items-center justify-center py-2 min-h-[56px] text-[11px] font-medium transition-colors ${
-                isActive ? 'text-[#1553D6] font-semibold' : 'text-slate-500'
+                isActive ? 'text-[#0B4696] font-semibold' : 'text-slate-500'
               }`
             }
           >
             {isFab ? (
               <>
-                <span className="w-11 h-11 -mt-6 mb-0.5 rounded-full bg-[#1553D6] text-white flex items-center justify-center shadow-md shadow-blue-600/30">
+                <span className="w-11 h-11 -mt-6 mb-0.5 rounded-full bg-[#0B4696] text-white flex items-center justify-center shadow-md shadow-[#0B4696]/30 ring-2 ring-[#EA6A00]/20">
                   <Icon className="w-5 h-5" />
                 </span>
                 <span>{label}</span>

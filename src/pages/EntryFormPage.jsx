@@ -35,7 +35,7 @@ export function EntryFormPage() {
           <button
             type="button"
             onClick={() => navigate('/records')}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1553D6] text-white text-sm font-semibold hover:bg-[#0B3A9E]"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B4696] text-white text-sm font-semibold hover:bg-[#072F6B]"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Records

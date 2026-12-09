@@ -4,7 +4,7 @@ import { BRANDING } from '../../config/branding';
 
 export function MobileHeader({ title }) {
   return (
-    <header className="lg:hidden sticky top-0 z-30 bg-[#0B4696] text-white px-4 py-3 shadow-sm">
+    <header className="lg:hidden sticky top-0 z-30 bg-[#0B4696] border-b-2 border-[#EA6A00] text-white px-4 py-3 shadow-sm">
       <div className="flex items-center justify-between gap-3 max-w-3xl mx-auto">
         <div className="flex items-center gap-3 min-w-0">
           <img

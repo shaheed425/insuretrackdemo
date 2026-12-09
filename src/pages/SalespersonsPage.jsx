@@ -80,7 +80,7 @@ export function SalespersonsPage() {
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#1553D6] text-white text-sm font-semibold hover:bg-[#0B3A9E] transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#0B4696] text-white text-sm font-semibold hover:bg-[#072F6B] transition-colors shrink-0"
               >
                 <Plus className="w-4 h-4" />
                 Add

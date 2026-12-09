@@ -34,7 +34,7 @@ export function DashboardPage() {
       <button
         type="button"
         onClick={() => navigate('/add')}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1553D6] text-white text-sm font-semibold hover:bg-[#0B3A9E] transition-colors shadow-xs"
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B4696] text-white text-sm font-semibold hover:bg-[#072F6B] transition-colors shadow-xs"
       >
         <Plus className="w-4 h-4" />
         Add New Entry
@@ -42,7 +42,7 @@ export function DashboardPage() {
       <button
         type="button"
         onClick={exportExcel}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors shadow-xs"
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EA6A00] text-white text-sm font-semibold hover:bg-[#C85A00] transition-colors shadow-xs"
       >
         <Download className="w-4 h-4" />
         Export Excel (.xlsx)
@@ -65,7 +65,7 @@ export function DashboardPage() {
           <button
             type="button"
             onClick={() => navigate('/add')}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl bg-[#1553D6] text-white text-sm font-semibold hover:bg-[#0B3A9E] transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl bg-[#0B4696] text-white text-sm font-semibold hover:bg-[#072F6B] transition-colors"
           >
             <Plus className="w-4 h-4" />
             Add New Entry
@@ -73,7 +73,7 @@ export function DashboardPage() {
           <button
             type="button"
             onClick={exportExcel}
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl bg-[#EA6A00] text-white text-sm font-semibold hover:bg-[#C85A00] transition-colors"
           >
             <Download className="w-4 h-4" />
             Export Excel (.xlsx)
@@ -86,7 +86,7 @@ export function DashboardPage() {
             <h2 className="text-base font-bold text-slate-900">Dues Summary</h2>
             <Link
               to="/reports?tab=Sales%20Due"
-              className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#1553D6] hover:text-[#0B3A9E]"
+              className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#0B4696] hover:text-[#072F6B]"
             >
               View All
               <ArrowRight className="w-3.5 h-3.5" />
@@ -123,7 +123,7 @@ export function DashboardPage() {
                     </div>
                     <div className="h-2 w-full rounded-full bg-slate-200/80 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#1553D6] transition-all"
+                        className="h-full rounded-full bg-[#0B4696] transition-all"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -142,7 +142,7 @@ export function DashboardPage() {
             </h2>
             <Link
               to="/records"
-              className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#1553D6] hover:text-[#0B3A9E]"
+              className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#0B4696] hover:text-[#072F6B]"
             >
               See All
               <ArrowRight className="w-3.5 h-3.5" />

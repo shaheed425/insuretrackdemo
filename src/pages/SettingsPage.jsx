@@ -54,7 +54,7 @@ export function SettingsPage() {
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded-xl bg-[#1553D6] text-white text-sm font-semibold hover:bg-[#0B3A9E] transition-colors shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[44px] rounded-xl bg-[#0B4696] text-white text-sm font-semibold hover:bg-[#072F6B] transition-colors shrink-0"
             >
               <Plus className="w-4 h-4" />
               Add Company
@@ -88,7 +88,7 @@ export function SettingsPage() {
                     className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-9 h-9 rounded-xl bg-blue-50 text-[#1553D6] flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-xl bg-[#EAF1FA] text-[#0B4696] flex items-center justify-center shrink-0">
                         <Building2 className="w-4 h-4" />
                       </span>
                       <div className="min-w-0">

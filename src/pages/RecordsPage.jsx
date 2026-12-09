@@ -84,7 +84,7 @@ export function RecordsPage() {
       <button
         type="button"
         onClick={() => navigate('/add')}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1553D6] text-white text-sm font-semibold hover:bg-[#0B3A9E] transition-colors"
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B4696] text-white text-sm font-semibold hover:bg-[#072F6B] transition-colors"
       >
         <Plus className="w-4 h-4" />
         Add Entry
@@ -92,7 +92,7 @@ export function RecordsPage() {
       <button
         type="button"
         onClick={exportExcel}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors"
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EA6A00] text-white text-sm font-semibold hover:bg-[#C85A00] transition-colors"
       >
         <Download className="w-4 h-4" />
         Export Excel
@@ -151,7 +151,7 @@ export function RecordsPage() {
             <button
               type="button"
               onClick={exportExcel}
-              className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors"
+              className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#EA6A00] text-white text-sm font-semibold hover:bg-[#C85A00] transition-colors"
             >
               <Download className="w-4 h-4" />
               <span>Excel</span>

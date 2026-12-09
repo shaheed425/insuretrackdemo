@@ -148,7 +148,7 @@ export function RecordDetailsModal({ entry, onClose, onEdit, onDelete }) {
             <button
               type="button"
               onClick={() => onEdit(entry)}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#1553D6] text-[#1553D6] bg-white text-sm font-semibold hover:bg-blue-50 transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#0B4696] text-[#0B4696] bg-white text-sm font-semibold hover:bg-[#EAF1FA] transition-colors"
             >
               <Pencil className="w-4 h-4" />
               Edit
