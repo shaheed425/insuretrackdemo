@@ -11,12 +11,17 @@ import { exportInsuranceWorkbook } from '../services/excelExportService';
 import { storageService } from '../services/storageService';
 import { computeTotals } from '../utils/calculations';
 import { round2 } from '../utils/formatters';
+import { ExportExcelModal } from '../components/ui/ExportExcelModal';
 
 export const InsuranceContext = createContext(null);
 
 export function InsuranceProvider({ children }) {
   const [data, setData] = useState(() => storageService.loadAppData());
   const [toast, setToast] = useState(null);
+  const [exportModalState, setExportModalState] = useState({
+    open: false,
+    initialFilters: {},
+  });
   const toastTimerRef = useRef(null);
 
   useEffect(() => {
@@ -211,18 +216,33 @@ export function InsuranceProvider({ children }) {
     [showToast]
   );
 
-  const exportExcel = useCallback(async () => {
-    try {
-      await exportInsuranceWorkbook({
-        entries: data.entries,
-        people: data.people,
-      });
-      showToast('Excel workbook exported');
-    } catch (error) {
-      console.error('Excel export failed:', error);
-      showToast('Failed to export Excel workbook', 'error');
-    }
-  }, [data.entries, data.people, showToast]);
+  const exportExcel = useCallback((initialFilters = {}) => {
+    setExportModalState({
+      open: true,
+      initialFilters:
+        initialFilters && typeof initialFilters === 'object' && !initialFilters.nativeEvent
+          ? initialFilters
+          : {},
+    });
+  }, []);
+
+  const handleConfirmExport = useCallback(
+    async ({ entries: customEntries, options }) => {
+      try {
+        await exportInsuranceWorkbook({
+          entries: customEntries,
+          people: data.people,
+          options,
+        });
+        setExportModalState({ open: false, initialFilters: {} });
+        showToast('Excel workbook exported');
+      } catch (error) {
+        console.error('Excel export failed:', error);
+        showToast('Failed to export Excel workbook', 'error');
+      }
+    },
+    [data.people, showToast]
+  );
 
   const value = useMemo(
     () => ({
@@ -270,6 +290,15 @@ export function InsuranceProvider({ children }) {
   return (
     <InsuranceContext.Provider value={value}>
       {children}
+      <ExportExcelModal
+        open={exportModalState.open}
+        initialFilters={exportModalState.initialFilters}
+        entries={data.entries}
+        insurers={insurers}
+        people={data.people}
+        onClose={() => setExportModalState({ open: false, initialFilters: {} })}
+        onConfirmExport={handleConfirmExport}
+      />
     </InsuranceContext.Provider>
   );
 }

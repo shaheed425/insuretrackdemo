@@ -79,6 +79,15 @@ export function RecordsPage() {
     [filteredEntries]
   );
 
+  const handleExportClick = () => {
+    exportExcel({
+      fromDate,
+      toDate,
+      insurer: insurerFilter,
+      salesperson: salespersonFilter,
+    });
+  };
+
   const headerActions = (
     <>
       <button
@@ -91,7 +100,7 @@ export function RecordsPage() {
       </button>
       <button
         type="button"
-        onClick={exportExcel}
+        onClick={handleExportClick}
         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EA6A00] text-white text-sm font-semibold hover:bg-[#C85A00] transition-colors"
       >
         <Download className="w-4 h-4" />
@@ -150,7 +159,7 @@ export function RecordsPage() {
 
             <button
               type="button"
-              onClick={exportExcel}
+              onClick={handleExportClick}
               className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-[#EA6A00] text-white text-sm font-semibold hover:bg-[#C85A00] transition-colors"
             >
               <Download className="w-4 h-4" />
