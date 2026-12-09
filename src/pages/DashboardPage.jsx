@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Download, Plus, ArrowRight } from 'lucide-react';
+import { Ban, Download, Plus, ArrowRight } from 'lucide-react';
 import { AppLayout } from '../components/layout/AppLayout';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { RecordCard } from '../components/ui/RecordCard';
@@ -41,6 +41,14 @@ export function DashboardPage() {
       </button>
       <button
         type="button"
+        onClick={() => navigate('/cancelled/add')}
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition-colors shadow-xs"
+      >
+        <Ban className="w-4 h-4" />
+        Add Cancel Policy
+      </button>
+      <button
+        type="button"
         onClick={exportExcel}
         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EA6A00] text-white text-sm font-semibold hover:bg-[#C85A00] transition-colors shadow-xs"
       >
@@ -61,7 +69,7 @@ export function DashboardPage() {
         <SummaryCards totals={totals} policyCount={entries.length} />
 
         {/* Mobile / Tablet Primary Actions */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:hidden">
           <button
             type="button"
             onClick={() => navigate('/add')}
@@ -69,6 +77,14 @@ export function DashboardPage() {
           >
             <Plus className="w-4 h-4" />
             Add New Entry
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/cancelled/add')}
+            className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[48px] rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition-colors"
+          >
+            <Ban className="w-4 h-4" />
+            Add Cancel Policy
           </button>
           <button
             type="button"

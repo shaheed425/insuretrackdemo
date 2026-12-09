@@ -7,7 +7,7 @@ export const INSURANCE_COLUMNS = [
   'Customer Name',
   'Insurer',
   'Premium',
-  'Brokerage %',
+  'Brokerage',
   'Company Commission',
   'Agent Commission',
   'Payment Received',
@@ -22,22 +22,21 @@ function safeNum(val) {
 }
 
 /**
- * Preserves the exact sequential commission calculation model:
- * - Company Commission = Premium * Brokerage % / 100
+ * Commission calculation model (with direct Brokerage Amount):
+ * - Company Commission = Brokerage Amount
  * - Agent Commission   = Company Commission * Default Agent Share / 100
  * - Net                = Company Commission - Agent Commission
  * - Due to Sales       = Agent Commission - Payment Received
  * Manual overrides take precedence while still feeding downstream auto fields.
  */
 export function calculateCommissions(values, agentShare, manualOverrides = {}) {
-  const prem = safeNum(values.prem);
   const bp = safeNum(values.bp);
   const pay = safeNum(values.pay);
   const share = safeNum(agentShare);
 
   const cc = manualOverrides.cc
     ? round2(safeNum(values.cc))
-    : round2((prem * bp) / 100);
+    : round2(bp);
 
   const ac = manualOverrides.ac
     ? round2(safeNum(values.ac))
@@ -65,7 +64,12 @@ export function generateNextCustomerId(entries = []) {
 export function computeTotals(entries = []) {
   return entries.reduce(
     (acc, entry) => {
-      acc.prem = round2(acc.prem + safeNum(entry.prem));
+      const prem = safeNum(entry.prem);
+      const purchase = safeNum(entry.purchase);
+      const profit = round2(prem - purchase);
+      acc.prem = round2(acc.prem + prem);
+      acc.purchase = round2(acc.purchase + purchase);
+      acc.profit = round2(acc.profit + profit);
       acc.cc = round2(acc.cc + safeNum(entry.cc));
       acc.ac = round2(acc.ac + safeNum(entry.ac));
       acc.pay = round2(acc.pay + safeNum(entry.pay));
@@ -73,7 +77,7 @@ export function computeTotals(entries = []) {
       acc.due = round2(acc.due + safeNum(entry.due));
       return acc;
     },
-    { prem: 0, cc: 0, ac: 0, pay: 0, net: 0, due: 0 }
+    { prem: 0, purchase: 0, profit: 0, cc: 0, ac: 0, pay: 0, net: 0, due: 0 }
   );
 }
 

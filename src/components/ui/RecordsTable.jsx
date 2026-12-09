@@ -20,19 +20,21 @@ export function RecordsTable({
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
-              <th className="py-3.5 px-4">Issue Date</th>
-              <th className="py-3.5 px-4">Policy / Endorsement</th>
+              <th className="py-3.5 px-4">Issue / Expire</th>
+              <th className="py-3.5 px-4">Policy No.</th>
               <th className="py-3.5 px-4">Customer</th>
-              <th className="py-3.5 px-4">Insurer</th>
-              <th className="py-3.5 px-4">Salesperson</th>
-              <th className="py-3.5 px-4 text-right">Premium</th>
-              <th className="py-3.5 px-4 text-right">Due to Sales</th>
+              <th className="py-3.5 px-4">Company / Type</th>
+              <th className="py-3.5 px-4">Broker</th>
+              <th className="py-3.5 px-4 text-right">Purchase / Sell</th>
+              <th className="py-3.5 px-4 text-right">Profit</th>
               <th className="py-3.5 px-4 text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 text-sm">
             {entries.map((entry) => {
-              const hasDue = entry.due > 0;
+              const purchase = Number(entry.purchase ?? 0);
+              const sell = Number(entry.prem ?? 0);
+              const profit = Number(entry.profit ?? sell - purchase);
               const reminderDue = isWhatsAppReminderDue(entry.endDate);
               const remainingInfo = getRemainingDaysInfo(entry.endDate);
               const whatsappUrl = reminderDue
@@ -66,23 +68,28 @@ export function RecordsTable({
                   </td>
                   <td className="py-3.5 px-4">
                     <div className="font-medium text-slate-900">{entry.cname}</div>
-                    <div className="text-xs text-slate-500">{entry.cid}</div>
+                    <div className="text-xs text-slate-500 tabular-nums">
+                      {entry.phone || entry.cid}
+                    </div>
                   </td>
-                  <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">
-                    {entry.ins}
+                  <td className="py-3.5 px-4 whitespace-nowrap">
+                    <div className="text-slate-700">{entry.ins}</div>
+                    <div className="text-xs text-slate-500">
+                      {entry.insType || 'Third Party'}
+                    </div>
                   </td>
                   <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">
                     {entry.sp}
                   </td>
                   <td className="py-3.5 px-4 text-right font-semibold text-slate-900 whitespace-nowrap tabular-nums">
-                    {formatINR(entry.prem)}
+                    {formatINR(purchase)} / {formatINR(sell)}
                   </td>
                   <td
                     className={`py-3.5 px-4 text-right font-semibold whitespace-nowrap tabular-nums ${
-                      hasDue ? 'text-rose-600' : 'text-emerald-600'
+                      profit >= 0 ? 'text-emerald-700' : 'text-rose-600'
                     }`}
                   >
-                    {formatINR(entry.due)}
+                    {formatINR(profit)}
                   </td>
                   <td
                     className="py-3.5 px-4 text-right whitespace-nowrap"

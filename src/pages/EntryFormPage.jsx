@@ -11,6 +11,7 @@ export function EntryFormPage() {
   const {
     entries,
     insurers,
+    insTypes,
     people,
     share,
     addEntry,
@@ -76,6 +77,7 @@ export function EntryFormPage() {
           initialEntry={existingEntry}
           entries={entries}
           insurers={insurers}
+          insTypes={insTypes}
           people={people}
           agentShare={share}
           onSave={handleSave}

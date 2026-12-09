@@ -5,6 +5,7 @@ import {
   PlusCircle,
   Users,
   BarChart3,
+  Ban,
   Settings,
 } from 'lucide-react';
 import { BRANDING } from '../../config/branding';
@@ -13,6 +14,7 @@ export const NAV_ITEMS = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/records', label: 'Insurance Records', icon: ClipboardList },
   { to: '/add', label: 'Add Entry', icon: PlusCircle },
+  { to: '/cancelled', label: 'Cancel Policy', icon: Ban },
   { to: '/salespersons', label: 'Salespersons', icon: Users },
   { to: '/reports', label: 'Reports', icon: BarChart3 },
   { to: '/settings', label: 'Settings', icon: Settings },

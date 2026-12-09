@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { DEFAULT_INSURERS } from '../data/seedData';
+import { DEFAULT_INSURANCE_TYPES, DEFAULT_INSURERS } from '../data/seedData';
 import { exportInsuranceWorkbook } from '../services/excelExportService';
 import { storageService } from '../services/storageService';
 import { computeTotals } from '../utils/calculations';
@@ -54,6 +54,16 @@ export function InsuranceProvider({ children }) {
       .filter((ins) => typeof ins === 'string' && ins.trim().length > 0);
     return [...new Set([...base, ...fromEntries])];
   }, [data.insurers, data.entries]);
+
+  const insTypes = useMemo(() => {
+    const base = Array.isArray(data.insTypes)
+      ? data.insTypes
+      : DEFAULT_INSURANCE_TYPES;
+    const fromEntries = data.entries
+      .map((e) => e.insType)
+      .filter((t) => typeof t === 'string' && t.trim().length > 0);
+    return [...new Set([...base, ...fromEntries])];
+  }, [data.insTypes, data.entries]);
 
   const totals = useMemo(() => computeTotals(data.entries), [data.entries]);
 
@@ -107,6 +117,56 @@ export function InsuranceProvider({ children }) {
       ),
     }));
   }, []);
+
+  const cancelledPolicies = useMemo(
+    () => (Array.isArray(data.cancelledPolicies) ? data.cancelledPolicies : []),
+    [data.cancelledPolicies]
+  );
+
+  const addCancelledPolicy = useCallback(
+    (payload) => {
+      setData((prev) => {
+        const list = Array.isArray(prev.cancelledPolicies)
+          ? prev.cancelledPolicies
+          : [];
+        const nextId = Math.max(0, ...list.map((c) => Number(c.id) || 0)) + 1;
+        return {
+          ...prev,
+          cancelledPolicies: [...list, { ...payload, id: nextId }],
+        };
+      });
+      showToast('Cancelled policy saved');
+    },
+    [showToast]
+  );
+
+  const updateCancelledPolicy = useCallback(
+    (id, payload) => {
+      const numericId = Number(id);
+      setData((prev) => ({
+        ...prev,
+        cancelledPolicies: (
+          Array.isArray(prev.cancelledPolicies) ? prev.cancelledPolicies : []
+        ).map((c) => (Number(c.id) === numericId ? { ...payload, id: numericId } : c)),
+      }));
+      showToast('Cancelled policy updated');
+    },
+    [showToast]
+  );
+
+  const deleteCancelledPolicy = useCallback(
+    (id) => {
+      const numericId = Number(id);
+      setData((prev) => ({
+        ...prev,
+        cancelledPolicies: (
+          Array.isArray(prev.cancelledPolicies) ? prev.cancelledPolicies : []
+        ).filter((c) => Number(c.id) !== numericId),
+      }));
+      showToast('Cancelled policy deleted');
+    },
+    [showToast]
+  );
 
   const addSalesperson = useCallback(
     (name) => {
@@ -198,6 +258,59 @@ export function InsuranceProvider({ children }) {
     [data.entries, showToast]
   );
 
+  const addInsType = useCallback(
+    (name) => {
+      const trimmed = name.trim();
+      if (!trimmed) {
+        showToast('Enter an insurance type', 'error');
+        return false;
+      }
+      const current = Array.isArray(data.insTypes)
+        ? data.insTypes
+        : DEFAULT_INSURANCE_TYPES;
+      const exists = current.some(
+        (t) => t.toLowerCase() === trimmed.toLowerCase()
+      );
+      if (exists) {
+        showToast('Insurance type already exists', 'error');
+        return false;
+      }
+      setData((prev) => ({
+        ...prev,
+        insTypes: [
+          ...(Array.isArray(prev.insTypes)
+            ? prev.insTypes
+            : DEFAULT_INSURANCE_TYPES),
+          trimmed,
+        ],
+      }));
+      showToast('Insurance type added');
+      return true;
+    },
+    [data.insTypes, showToast]
+  );
+
+  const deleteInsType = useCallback(
+    (name) => {
+      const hasRecords = data.entries.some((e) => e.insType === name);
+      if (hasRecords) {
+        showToast('Cannot delete type used by existing records', 'error');
+        return false;
+      }
+      setData((prev) => ({
+        ...prev,
+        insTypes: (
+          Array.isArray(prev.insTypes)
+            ? prev.insTypes
+            : DEFAULT_INSURANCE_TYPES
+        ).filter((t) => t !== name),
+      }));
+      showToast('Insurance type removed');
+      return true;
+    },
+    [data.entries, showToast]
+  );
+
   const updateDefaultShare = useCallback(
     (newShare) => {
       const num = Number(newShare);
@@ -247,9 +360,11 @@ export function InsuranceProvider({ children }) {
   const value = useMemo(
     () => ({
       entries: data.entries,
+      cancelledPolicies,
       people: data.people,
       share: data.share,
       insurers,
+      insTypes,
       totals,
       toast,
       showToast,
@@ -258,18 +373,25 @@ export function InsuranceProvider({ children }) {
       updateEntry,
       deleteEntry,
       markReminderSent,
+      addCancelledPolicy,
+      updateCancelledPolicy,
+      deleteCancelledPolicy,
       addSalesperson,
       deleteSalesperson,
       addInsurer,
       deleteInsurer,
+      addInsType,
+      deleteInsType,
       updateDefaultShare,
       exportExcel,
     }),
     [
       data.entries,
+      cancelledPolicies,
       data.people,
       data.share,
       insurers,
+      insTypes,
       totals,
       toast,
       showToast,
@@ -278,10 +400,15 @@ export function InsuranceProvider({ children }) {
       updateEntry,
       deleteEntry,
       markReminderSent,
+      addCancelledPolicy,
+      updateCancelledPolicy,
+      deleteCancelledPolicy,
       addSalesperson,
       deleteSalesperson,
       addInsurer,
       deleteInsurer,
+      addInsType,
+      deleteInsType,
       updateDefaultShare,
       exportExcel,
     ]

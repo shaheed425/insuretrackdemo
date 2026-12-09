@@ -11,7 +11,7 @@ import { formatINR } from '../../utils/formatters';
 export function SummaryCards({ totals, policyCount }) {
   const cards = [
     {
-      label: 'Total Premium',
+      label: 'Total Sell Amount',
       value: formatINR(totals.prem),
       icon: Banknote,
       accent: 'border-l-[#0B4696]',
@@ -19,28 +19,28 @@ export function SummaryCards({ totals, policyCount }) {
       valueColor: 'text-slate-900',
     },
     {
-      label: 'Company Commission',
-      value: formatINR(totals.cc),
+      label: 'Total Purchase',
+      value: formatINR(totals.purchase ?? 0),
       icon: Building2,
       accent: 'border-l-[#0B4696]',
       iconBg: 'bg-[#EAF1FA] text-[#0B4696]',
       valueColor: 'text-slate-900',
     },
     {
-      label: 'Agent Commission',
-      value: formatINR(totals.ac),
+      label: 'Total Profit',
+      value: formatINR(totals.profit ?? totals.cc),
       icon: UserCheck,
-      accent: 'border-l-[#EA6A00]',
-      iconBg: 'bg-[#FFF3E6] text-[#EA6A00]',
-      valueColor: 'text-slate-900',
+      accent: 'border-l-emerald-600',
+      iconBg: 'bg-emerald-50 text-emerald-600',
+      valueColor: 'text-emerald-700',
     },
     {
       label: 'Payment Received',
       value: formatINR(totals.pay),
       icon: Wallet,
-      accent: 'border-l-emerald-600',
-      iconBg: 'bg-emerald-50 text-emerald-600',
-      valueColor: 'text-emerald-700',
+      accent: 'border-l-[#EA6A00]',
+      iconBg: 'bg-[#FFF3E6] text-[#EA6A00]',
+      valueColor: 'text-slate-900',
     },
     {
       label: 'Due to Sales',

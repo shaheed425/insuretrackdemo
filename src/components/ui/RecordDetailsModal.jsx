@@ -24,51 +24,35 @@ export function RecordDetailsModal({ entry, onClose, onEdit, onDelete }) {
 
   if (!entry) return null;
 
-  const values = [
-    formatDateDMY(entry.date),
-    entry.pol,
-    entry.cid,
-    entry.cname,
-    entry.ins,
-    formatINR(entry.prem),
-    `${entry.bp}%`,
-    formatINR(entry.cc),
-    formatINR(entry.ac),
-    formatINR(entry.pay),
-    formatINR(entry.net),
-    formatINR(entry.due),
-    entry.sp,
-  ];
-
+  const purchase = Number(entry.purchase ?? 0);
+  const sell = Number(entry.prem ?? 0);
+  const profit = Number(entry.profit ?? sell - purchase);
   const reminderDue = isWhatsAppReminderDue(entry.endDate);
   const remainingInfo = getRemainingDaysInfo(entry.endDate);
   const whatsappUrl = reminderDue ? buildWhatsAppReminderUrl(entry) : '';
 
   const rows = [
-    ...INSURANCE_COLUMNS.map((label, idx) => ({
-      label,
-      value: values[idx],
-      isDue: idx === 11,
-    })),
+    { label: 'Customer Name', value: entry.cname },
+    { label: 'Phone No', value: entry.phone || '—' },
+    { label: 'Policy Number', value: entry.pol },
+    { label: 'Purchase Amount', value: formatINR(purchase) },
+    { label: 'Sell Amount', value: formatINR(sell) },
     {
-      label: 'Ending Date',
+      label: 'Profit',
+      value: formatINR(profit),
+      isProfit: true,
+    },
+    { label: 'Issue Date', value: formatDateDMY(entry.date) },
+    {
+      label: 'Expire Date',
       value: entry.endDate ? formatDateDMY(entry.endDate) : '—',
-      isDue: false,
     },
     ...(remainingInfo
-      ? [
-          {
-            label: 'Days Remaining',
-            value: remainingInfo.text,
-            isDue: false,
-          },
-        ]
+      ? [{ label: 'Days Remaining', value: remainingInfo.text }]
       : []),
-    {
-      label: 'WhatsApp / Phone',
-      value: entry.phone || '—',
-      isDue: false,
-    },
+    { label: 'Insurance Type', value: entry.insType || 'Third Party' },
+    { label: 'Insurance Company', value: entry.ins },
+    { label: 'Broker Name', value: entry.sp },
   ];
 
   return (
@@ -105,20 +89,19 @@ export function RecordDetailsModal({ entry, onClose, onEdit, onDelete }) {
         </div>
 
         <div className="overflow-y-auto px-5 py-2 divide-y divide-slate-100">
-          {rows.map(({ label, value, isDue }) => {
-            const dueColor =
-              isDue && entry.due > 0
-                ? 'text-rose-600'
-                : isDue
+          {rows.map(({ label, value, isProfit }) => {
+            const valueColor = isProfit
+              ? profit >= 0
                 ? 'text-emerald-600'
-                : 'text-slate-900';
+                : 'text-rose-600'
+              : 'text-slate-900';
             return (
               <div
                 key={label}
                 className="flex items-center justify-between gap-4 py-2.5 text-sm"
               >
                 <span className="text-slate-500">{label}</span>
-                <span className={`font-semibold text-right tabular-nums ${dueColor}`}>
+                <span className={`font-semibold text-right tabular-nums ${valueColor}`}>
                   {value}
                 </span>
               </div>

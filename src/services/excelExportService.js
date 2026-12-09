@@ -10,21 +10,17 @@ const CURRENCY_FORMAT = '"AED "#,##0.00';
 const DATE_FORMAT = 'dd-mm-yyyy';
 
 export const EXPORT_COLUMNS = [
-  { key: 'date', label: 'Issue Date', width: 14, type: 'date' },
-  { key: 'pol', label: 'Policy / Endorsement Number', width: 26, type: 'text' },
-  { key: 'cid', label: 'Customer ID', width: 14, type: 'text' },
   { key: 'cname', label: 'Customer Name', width: 22, type: 'text' },
-  { key: 'ins', label: 'Insurer', width: 22, type: 'text' },
-  { key: 'prem', label: 'Premium', width: 16, type: 'currency' },
-  { key: 'bp', label: 'Brokerage %', width: 14, type: 'percent' },
-  { key: 'cc', label: 'Company Commission', width: 20, type: 'currency' },
-  { key: 'ac', label: 'Agent Commission', width: 18, type: 'currency' },
-  { key: 'pay', label: 'Payment Received', width: 18, type: 'currency' },
-  { key: 'net', label: 'Net', width: 16, type: 'currency' },
-  { key: 'due', label: 'Due to Sales', width: 16, type: 'currency' },
-  { key: 'sp', label: 'Salesperson', width: 18, type: 'text' },
-  { key: 'endDate', label: 'Ending Date', width: 14, type: 'date' },
-  { key: 'phone', label: 'WhatsApp Number', width: 18, type: 'text' },
+  { key: 'phone', label: 'Phone No', width: 18, type: 'text' },
+  { key: 'pol', label: 'Policy Number', width: 24, type: 'text' },
+  { key: 'purchase', label: 'Purchase Amount', width: 18, type: 'currency' },
+  { key: 'prem', label: 'Sell Amount', width: 16, type: 'currency' },
+  { key: 'profit', label: 'Profit', width: 16, type: 'currency' },
+  { key: 'date', label: 'Issue Date', width: 14, type: 'date' },
+  { key: 'endDate', label: 'Expire Date', width: 14, type: 'date' },
+  { key: 'insType', label: 'Insurance Type', width: 20, type: 'text' },
+  { key: 'ins', label: 'Insurance Company', width: 22, type: 'text' },
+  { key: 'sp', label: 'Broker Name', width: 18, type: 'text' },
 ];
 
 export const DEFAULT_EXPORT_SHEETS = {

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Settings } from 'lucide-react';
+import { Ban, Settings } from 'lucide-react';
 import { BRANDING } from '../../config/branding';
 
 export function MobileHeader({ title }) {
@@ -22,13 +22,24 @@ export function MobileHeader({ title }) {
           </div>
         </div>
 
-        <Link
-          to="/settings"
-          aria-label="Settings"
-          className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0"
-        >
-          <Settings className="w-5 h-5" />
-        </Link>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <Link
+            to="/cancelled"
+            aria-label="Cancel Policy"
+            title="Cancel Policy"
+            className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+          >
+            <Ban className="w-5 h-5" />
+          </Link>
+          <Link
+            to="/settings"
+            aria-label="Settings"
+            title="Settings"
+            className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors"
+          >
+            <Settings className="w-5 h-5" />
+          </Link>
+        </div>
       </div>
     </header>
   );

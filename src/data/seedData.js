@@ -7,6 +7,8 @@ export const DEFAULT_INSURERS = [
   'TATA AIG',
 ];
 
+export const DEFAULT_INSURANCE_TYPES = ['Third Party', 'Comprehensive'];
+
 export const DEFAULT_AGENT_SHARE = 50;
 export const DEFAULT_BROKERAGE_PCT = 15;
 
@@ -50,8 +52,11 @@ export function createSeedData() {
 
   const entries = names.map((cname, index) => {
     const prem = premiums[index];
-    const bp = brokerages[index];
-    const cc = round2((prem * bp) / 100);
+    const brokeragePct = brokerages[index];
+    const bp = round2((prem * brokeragePct) / 100);
+    const purchase = round2(prem - bp);
+    const profit = round2(prem - purchase);
+    const cc = profit;
     const ac = round2((cc * DEFAULT_AGENT_SHARE) / 100);
     const pay = round2(ac * paidRatios[index]);
     const net = round2(cc - ac);
@@ -65,8 +70,11 @@ export function createSeedData() {
       cid: `C-${101 + index}`,
       cname,
       phone: `98470${String(10001 + index)}`,
+      insType: DEFAULT_INSURANCE_TYPES[index % DEFAULT_INSURANCE_TYPES.length],
       ins: DEFAULT_INSURERS[index % DEFAULT_INSURERS.length],
+      purchase,
       prem,
+      profit,
       bp,
       cc,
       ac,
@@ -81,6 +89,8 @@ export function createSeedData() {
     share: DEFAULT_AGENT_SHARE,
     people: salespersons,
     insurers: [...DEFAULT_INSURERS],
+    insTypes: [...DEFAULT_INSURANCE_TYPES],
     entries,
+    cancelledPolicies: [],
   };
 }

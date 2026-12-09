@@ -22,7 +22,9 @@ export function RecordCard({
   onDelete,
   onWhatsAppSent,
 }) {
-  const hasDue = entry.due > 0;
+  const purchase = Number(entry.purchase ?? 0);
+  const sell = Number(entry.prem ?? 0);
+  const profit = Number(entry.profit ?? sell - purchase);
   const reminderDue = isWhatsAppReminderDue(entry.endDate);
   const remainingInfo = getRemainingDaysInfo(entry.endDate);
   const expiryNotice = reminderDue ? getExpiryNoticeText(entry.endDate) : '';
@@ -74,14 +76,21 @@ export function RecordCard({
         </div>
 
         <div className="flex items-center justify-between gap-3">
-          <span className="text-slate-500">Insurer</span>
+          <span className="text-slate-500">Company</span>
           <span className="font-semibold text-slate-900 text-right truncate">
             {entry.ins}
           </span>
         </div>
 
         <div className="flex items-center justify-between gap-3">
-          <span className="text-slate-500">Salesperson</span>
+          <span className="text-slate-500">Type</span>
+          <span className="font-semibold text-slate-900 text-right truncate">
+            {entry.insType || 'Third Party'}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-slate-500">Broker</span>
           <span className="font-semibold text-slate-900 text-right truncate">
             {entry.sp}
           </span>
@@ -113,13 +122,20 @@ export function RecordCard({
         )}
 
         <div className="flex items-center justify-between gap-3">
-          <span className="text-slate-500">Premium / Due</span>
-          <span className="font-bold text-right tabular-nums">
-            <span className="text-slate-900">{formatINR(entry.prem)}</span>
-            <span className="text-slate-400 mx-1">/</span>
-            <span className={hasDue ? 'text-rose-600' : 'text-emerald-600'}>
-              {formatINR(entry.due)}
-            </span>
+          <span className="text-slate-500">Purchase / Sell</span>
+          <span className="font-bold text-slate-900 text-right tabular-nums">
+            {formatINR(purchase)} / {formatINR(sell)}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-slate-500">Profit</span>
+          <span
+            className={`font-bold text-right tabular-nums ${
+              profit >= 0 ? 'text-emerald-700' : 'text-rose-600'
+            }`}
+          >
+            {formatINR(profit)}
           </span>
         </div>
       </div>

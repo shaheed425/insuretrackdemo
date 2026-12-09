@@ -77,7 +77,10 @@ export function normalizeWhatsAppNumber(phone) {
   let digits = String(phone || '').replace(/\D/g, '');
   if (!digits) return '';
   digits = digits.replace(/^0+/, '');
-  if (digits.length === 10) return `91${digits}`;
+  // Local UAE mobile (9 digits starting with 5, e.g. 0553394617 -> 553394617)
+  if (digits.length === 9 && digits.startsWith('5')) return `971${digits}`;
+  // Local Indian mobile (10 digits starting with 6-9, e.g. 9847010001)
+  if (digits.length === 10 && /^[6-9]/.test(digits)) return `91${digits}`;
   return digits;
 }
 
