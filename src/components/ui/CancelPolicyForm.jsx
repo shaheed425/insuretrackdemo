@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { getTodayISO } from '../../utils/formatters';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 function buildInitialState(initialPolicy) {
   if (initialPolicy) {
     return {
       cancelDate: initialPolicy.cancelDate || getTodayISO(),
       phone: initialPolicy.phone || '',
+      whatsapp: initialPolicy.whatsapp || '',
       cname: initialPolicy.cname || '',
       pol: initialPolicy.pol || '',
       issueDate: initialPolicy.issueDate || '',
@@ -18,6 +20,7 @@ function buildInitialState(initialPolicy) {
   return {
     cancelDate: getTodayISO(),
     phone: '',
+    whatsapp: '',
     cname: '',
     pol: '',
     issueDate: '',
@@ -99,6 +102,7 @@ export function CancelPolicyForm({
     const payload = {
       cancelDate: form.cancelDate.trim(),
       phone: form.phone.trim(),
+      whatsapp: form.whatsapp.trim(),
       cname: form.cname.trim(),
       pol: form.pol.trim(),
       issueDate: form.issueDate.trim(),
@@ -161,8 +165,8 @@ export function CancelPolicyForm({
       noValidate
       className="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5"
     >
-      {/* 1. Date & 2. Phone number */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {/* 1. Date, 2. Phone number & 3. WhatsApp number */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label htmlFor="cp-date" className={labelClass}>
             1. Date <span className="text-rose-600">*</span>
@@ -194,13 +198,32 @@ export function CancelPolicyForm({
             required
           />
         </div>
+
+        <div>
+          <label
+            htmlFor="cp-whatsapp"
+            className={`${labelClass} flex items-center gap-1.5`}
+          >
+            <WhatsAppIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <span>3. WhatsApp Number</span>
+          </label>
+          <input
+            id="cp-whatsapp"
+            type="tel"
+            inputMode="tel"
+            value={form.whatsapp}
+            onChange={(e) => handleChange('whatsapp', e.target.value)}
+            placeholder="e.g. 9847010001 (optional)"
+            className={getInputClass('whatsapp')}
+          />
+        </div>
       </div>
 
-      {/* 3. Customer name & 4. Policy number */}
+      {/* 4. Customer name & 5. Policy number */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="cp-cname" className={labelClass}>
-            3. Customer Name <span className="text-rose-600">*</span>
+            4. Customer Name <span className="text-rose-600">*</span>
           </label>
           {renderError('cname')}
           <input
@@ -216,7 +239,7 @@ export function CancelPolicyForm({
 
         <div>
           <label htmlFor="cp-pol" className={labelClass}>
-            4. Policy Number <span className="text-rose-600">*</span>
+            5. Policy Number <span className="text-rose-600">*</span>
           </label>
           {renderError('pol')}
           <input
@@ -231,11 +254,11 @@ export function CancelPolicyForm({
         </div>
       </div>
 
-      {/* 5. Issue date & 6. Expired date */}
+      {/* 6. Issue date & 7. Expired date */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="cp-issue" className={labelClass}>
-            5. Issue Date <span className="text-rose-600">*</span>
+            6. Issue Date <span className="text-rose-600">*</span>
           </label>
           {renderError('issueDate')}
           <input
@@ -250,7 +273,7 @@ export function CancelPolicyForm({
 
         <div>
           <label htmlFor="cp-expired" className={labelClass}>
-            6. Expired Date <span className="text-rose-600">*</span>
+            7. Expired Date <span className="text-rose-600">*</span>
           </label>
           {renderError('expiredDate')}
           <input
@@ -264,11 +287,11 @@ export function CancelPolicyForm({
         </div>
       </div>
 
-      {/* 7. Insurance company & 8. Insurance broker */}
+      {/* 8. Insurance company & 9. Insurance broker */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="cp-ins" className={labelClass}>
-            7. Insurance Company <span className="text-rose-600">*</span>
+            8. Insurance Company <span className="text-rose-600">*</span>
           </label>
           {renderError('ins')}
           <select
@@ -289,7 +312,7 @@ export function CancelPolicyForm({
 
         <div>
           <label htmlFor="cp-broker" className={labelClass}>
-            8. Insurance Broker <span className="text-rose-600">*</span>
+            9. Insurance Broker <span className="text-rose-600">*</span>
           </label>
           {renderError('broker')}
           <input

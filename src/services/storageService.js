@@ -41,6 +41,7 @@ function sanitizeCancelledPolicy(raw, fallbackId) {
     id: Number(raw.id) || fallbackId,
     cancelDate: typeof raw.cancelDate === 'string' ? raw.cancelDate : '',
     phone: typeof raw.phone === 'string' ? raw.phone : '',
+    whatsapp: typeof raw.whatsapp === 'string' ? raw.whatsapp : '',
     cname: typeof raw.cname === 'string' ? raw.cname : '',
     pol: typeof raw.pol === 'string' ? raw.pol : '',
     issueDate: typeof raw.issueDate === 'string' ? raw.issueDate : '',

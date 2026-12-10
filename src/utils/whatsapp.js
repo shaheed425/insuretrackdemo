@@ -94,3 +94,15 @@ export function buildWhatsAppReminderUrl(entry) {
 
   return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
 }
+
+export function buildCancelPolicyWhatsAppUrl(item) {
+  const rawNumber = item?.whatsapp || item?.phone;
+  const normalizedPhone = normalizeWhatsAppNumber(rawNumber);
+  if (!normalizedPhone) return '';
+
+  const message = `Hello ${item.cname}, regarding your cancelled insurance policy ${item.pol} (${item.ins}) cancelled on ${formatDateDMY(
+    item.cancelDate
+  )}.`;
+
+  return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
+}

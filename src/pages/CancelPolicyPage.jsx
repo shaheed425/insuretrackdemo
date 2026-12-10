@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { Ban, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { AppLayout } from '../components/layout/AppLayout';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 import { useInsurance } from '../hooks/useInsurance';
 import { formatDateDMY } from '../utils/formatters';
+import { buildCancelPolicyWhatsAppUrl } from '../utils/whatsapp';
 
 export function CancelPolicyPage() {
   const navigate = useNavigate();
@@ -16,7 +18,7 @@ export function CancelPolicyPage() {
     const q = query.trim().toLowerCase();
     const list = cancelledPolicies.filter((item) => {
       if (!q) return true;
-      const haystack = `${item.cname} ${item.phone} ${item.pol} ${item.ins} ${item.broker}`.toLowerCase();
+      const haystack = `${item.cname} ${item.phone} ${item.whatsapp || ''} ${item.pol} ${item.ins} ${item.broker}`.toLowerCase();
       return haystack.includes(q);
     });
     return [...list].sort((a, b) => {
@@ -125,7 +127,9 @@ export function CancelPolicyPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-sm">
-                    {filteredList.map((item) => (
+                    {filteredList.map((item) => {
+                      const whatsappUrl = buildCancelPolicyWhatsAppUrl(item);
+                      return (
                       <tr key={item.id} className="hover:bg-slate-50/70">
                         <td className="py-3.5 px-4 text-slate-700 whitespace-nowrap tabular-nums font-medium">
                           {formatDateDMY(item.cancelDate)}
@@ -137,6 +141,12 @@ export function CancelPolicyPage() {
                           <div className="text-xs text-slate-500 tabular-nums">
                             {item.phone}
                           </div>
+                          {item.whatsapp && (
+                            <div className="inline-flex items-center gap-1 text-xs text-emerald-700 font-medium tabular-nums mt-0.5">
+                              <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                              <span>{item.whatsapp}</span>
+                            </div>
+                          )}
                         </td>
                         <td className="py-3.5 px-4 font-medium text-slate-900 whitespace-nowrap">
                           {item.pol}
@@ -155,6 +165,19 @@ export function CancelPolicyPage() {
                         </td>
                         <td className="py-3.5 px-4 text-right whitespace-nowrap">
                           <div className="inline-flex items-center justify-end gap-1">
+                            {whatsappUrl && (
+                              <a
+                                href={whatsappUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title={`Chat on WhatsApp (${item.whatsapp || item.phone})`}
+                                aria-label={`Chat on WhatsApp with ${item.cname}`}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-semibold transition-colors mr-1"
+                              >
+                                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                                <span>WhatsApp</span>
+                              </a>
+                            )}
                             <button
                               type="button"
                               onClick={() =>
@@ -178,7 +201,8 @@ export function CancelPolicyPage() {
                           </div>
                         </td>
                       </tr>
-                    ))}
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -186,7 +210,9 @@ export function CancelPolicyPage() {
 
             {/* Mobile & Tablet Cards */}
             <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-3">
-              {filteredList.map((item) => (
+              {filteredList.map((item) => {
+                const whatsappUrl = buildCancelPolicyWhatsAppUrl(item);
+                return (
                 <div
                   key={item.id}
                   className="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-2.5"
@@ -199,6 +225,12 @@ export function CancelPolicyPage() {
                       <div className="text-xs text-slate-500 tabular-nums">
                         {item.phone}
                       </div>
+                      {item.whatsapp && (
+                        <div className="inline-flex items-center gap-1 text-xs text-emerald-700 font-medium tabular-nums mt-0.5">
+                          <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                          <span>{item.whatsapp}</span>
+                        </div>
+                      )}
                     </div>
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 shrink-0">
                       Cancelled
@@ -239,7 +271,18 @@ export function CancelPolicyPage() {
                     </div>
                   </div>
 
-                  <div className="pt-1 flex items-center justify-end gap-2">
+                  <div className="pt-1 flex flex-wrap items-center justify-end gap-2">
+                    {whatsappUrl && (
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors"
+                      >
+                        <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                        <span>WhatsApp</span>
+                      </a>
+                    )}
                     <button
                       type="button"
                       onClick={() => navigate(`/cancelled/edit/${item.id}`)}
@@ -258,7 +301,8 @@ export function CancelPolicyPage() {
                     </button>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </>
         )}
